@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -46,7 +46,7 @@ class TaskRepository:
             has_changes = True
 
         if has_changes:
-            task.updated_at = datetime.now(UTC)
+            task.updated_at = datetime.utcnow()
             self._session.add(task)
             await self._session.commit()
             await self._session.refresh(task)
